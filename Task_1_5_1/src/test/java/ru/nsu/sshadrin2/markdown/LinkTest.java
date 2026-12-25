@@ -1,9 +1,9 @@
 package ru.nsu.sshadrin2.markdown;
 
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+
+import org.junit.jupiter.api.Test;
 
 class LinkTest {
 
@@ -27,10 +27,10 @@ class LinkTest {
 
     @Test
     void testEqualsAndHashCode() {
-        Link l1 = new Link("Site", "https://example.com");
-        Link l2 = new Link(new Text("Site"), "https://example.com");
-        Link l3 = new Link("Other", "https://example.com");
-        Link l4 = new Link("Site", "https://other.com");
+        final Link l1 = new Link("Site", "https://example.com");
+        final Link l2 = new Link(new Text("Site"), "https://example.com");
+        final Link l3 = new Link("Other", "https://example.com");
+        final Link l4 = new Link("Site", "https://other.com");
 
         assertEquals(l1, l1);
         assertEquals(l1, l2);

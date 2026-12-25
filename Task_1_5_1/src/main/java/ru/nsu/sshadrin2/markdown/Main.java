@@ -5,9 +5,18 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+/**
+ * Class to show markdown building correctness
+ */
 public class Main {
 
-    public static void main(String[] args) throws IOException {
+    /**
+     * Program entry point.
+     * Generates a .md file with some contents.
+     *
+     * @throws IOException if output methods mess up
+     */
+    public static void main() throws IOException {
         Element h1 = new Heading(1, "Laboratory Work: Markdown Generator");
         Element h2 = new Heading(2, new Text.Code("Task_1_5_1"));
         Element h3 = new Heading(3, new Text.Italic("Basic Element Examples"));

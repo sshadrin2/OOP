@@ -1,10 +1,10 @@
 package ru.nsu.sshadrin2.markdown;
 
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
 
 class HeadingTest {
 
@@ -39,10 +39,10 @@ class HeadingTest {
 
     @Test
     void testEqualsAndHashCode() {
-        Heading h1 = new Heading(1, "Title");
-        Heading h2 = new Heading(1, new Text("Title"));
-        Heading h3 = new Heading(2, "Title");
-        Heading h4 = new Heading(1, "Other");
+        final Heading h1 = new Heading(1, "Title");
+        final Heading h2 = new Heading(1, new Text("Title"));
+        final Heading h3 = new Heading(2, "Title");
+        final Heading h4 = new Heading(1, "Other");
 
         assertEquals(h1, h1);
         assertEquals(h1, h2);
