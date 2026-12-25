@@ -1,1 +1,1 @@
-typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html","k":"18"},{"p":"ru.nsu.sshadrin2.markdown","l":"Main"}];updateSearchResults();
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html","k":"18"},{"p":"ru.nsu.sshadrin2.markdown","l":"Text.Bold"},{"p":"ru.nsu.sshadrin2.markdown","l":"Text.Code"},{"p":"ru.nsu.sshadrin2.markdown","l":"Element"},{"p":"ru.nsu.sshadrin2.markdown","l":"Text.Italic"},{"p":"ru.nsu.sshadrin2.markdown","l":"Text.Strikethrough"},{"p":"ru.nsu.sshadrin2.markdown","l":"Text"}];updateSearchResults();
