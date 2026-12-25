@@ -63,9 +63,9 @@ class TextTest {
 
     @Test
     void testEqualsAndHashCode() {
-        Text text1 = new Text("abc");
-        Text text2 = new Text("abc");
-        Text text3 = new Text("def");
+        final Text text1 = new Text("abc");
+        final Text text2 = new Text("abc");
+        final Text text3 = new Text("def");
 
         assertEquals(text1, text1);
         assertEquals(text1, text2);
@@ -83,9 +83,9 @@ class TextTest {
         assertNotEquals(bold1, italic);
         assertNotEquals(bold1, text1);
 
-        Text code1 = new Text.Code("x = 1");
-        Text code2 = new Text.Code("x = 1");
-        Text code3 = new Text.Code("y = 2");
+        final Text code1 = new Text.Code("x = 1");
+        final Text code2 = new Text.Code("x = 1");
+        final Text code3 = new Text.Code("y = 2");
 
         assertEquals(code1, code1);
         assertEquals(code1, code2);

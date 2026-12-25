@@ -57,10 +57,10 @@ class CodeBlockTest {
 
     @Test
     void testEqualsAndHashCode() {
-        CodeBlock b1 = new CodeBlock.Builder().withLanguage("python").addLine("print(1)").build();
-        CodeBlock b2 = new CodeBlock.Builder().withLanguage("python").addLine("print(1)").build();
-        CodeBlock b3 = new CodeBlock.Builder().withLanguage("java").addLine("print(1)").build();
-        CodeBlock b4 = new CodeBlock.Builder().withLanguage("python").addLine("print(2)").build();
+        final CodeBlock b1 = new CodeBlock.Builder().withLanguage("python").addLine("print(1)").build();
+        final CodeBlock b2 = new CodeBlock.Builder().withLanguage("python").addLine("print(1)").build();
+        final CodeBlock b3 = new CodeBlock.Builder().withLanguage("java").addLine("print(1)").build();
+        final CodeBlock b4 = new CodeBlock.Builder().withLanguage("python").addLine("print(2)").build();
 
         assertEquals(b1, b1);
         assertEquals(b1, b2);

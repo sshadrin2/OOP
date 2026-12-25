@@ -78,7 +78,8 @@ public class TaskList extends Element {
                 return false;
             }
             TaskItem taskItem = (TaskItem) o;
-            return completed == taskItem.completed && Objects.equals(description, taskItem.description);
+            return completed == taskItem.completed
+                    && Objects.equals(description, taskItem.description);
         }
 
         @Override

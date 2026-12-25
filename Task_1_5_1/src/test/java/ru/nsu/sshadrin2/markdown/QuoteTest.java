@@ -56,9 +56,9 @@ class QuoteTest {
 
     @Test
     void testEqualsAndHashCode() {
-        Quote q1 = new Quote.Builder().addLine("Line").build();
-        Quote q2 = new Quote.Builder().addLine(new Text("Line")).build();
-        Quote q3 = new Quote.Builder().addLine("Other").build();
+        final Quote q1 = new Quote.Builder().addLine("Line").build();
+        final Quote q2 = new Quote.Builder().addLine(new Text("Line")).build();
+        final Quote q3 = new Quote.Builder().addLine("Other").build();
 
         assertEquals(q1, q1);
         assertEquals(q1, q2);
