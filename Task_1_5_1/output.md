@@ -15,7 +15,7 @@ Plain text
 [GitHub](https://github.com)  
 [**Important link**](https://nsu.ru)  
 **[Bold outside](https://nsu.ru)**  
-![NSU Logo](https://media1.tenor.com/m/y6Bn-sIeqZUAAAAd/hi-cat-discord-wave-hiii.gif)
+![cat gif](https://media1.tenor.com/m/y6Bn-sIeqZUAAAAd/hi-cat-discord-wave-hiii.gif)
 
 ```java
 public class Hello {
@@ -35,6 +35,31 @@ gradle javadoc
 > > Nested quote line
 > > *Italic inside nested quote*
 > [Quote with link](https://nsu.ru)
+
+- First bullet item
+- **Second bold bullet item**
+- [Link in list](https://github.com)
+
+1. Step one
+2. Step two
+3. `Step three with code`
+
+- [x] Implement Element hierarchy
+- [x] Write unit tests
+- [ ] **Review generated output.md**
+
+| Index | Random |
+| -----:| ------ |
+|     1 | 1      |
+|     2 | 0      |
+|     3 | **6**  |
+|     4 | **8**  |
+|     5 | 9      |
+
+| Left   |   Center   | Right |
+| ------ |:----------:| -----:|
+| Item A |  *Middle*  |   100 |
+| Item B | **Center** |  2500 |
 
 Text(null): null  
 Text.of(12345): 12345  

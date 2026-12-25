@@ -35,6 +35,7 @@ public class Main {
         Text wrappedBoldLink = new Text.Bold(new Link("Bold outside", "https://nsu.ru"));
         Image image = new Image("cat gif", "https://media1.tenor.com/m/y6Bn-sIeqZUAAAAd/hi-cat-discord-wave-hiii.gif");
 
+
         CodeBlock javaBlock = new CodeBlock.Builder()
                 .withLanguage("java")
                 .addLine("public class Hello {")
@@ -58,6 +59,46 @@ public class Main {
                 .addLine(new Text.Bold("Bold text inside quote"))
                 .addLine(innerQuote)
                 .addLine(new Link("Quote with link", "https://nsu.ru"))
+                .build();
+
+        MarkdownList unorderedList = new MarkdownList.Builder()
+                .addItem("First bullet item")
+                .addItem(new Text.Bold("Second bold bullet item"))
+                .addItem(new Link("Link in list", "https://github.com"))
+                .build();
+
+        MarkdownList orderedList = new MarkdownList.Builder()
+                .ordered(true)
+                .addItem("Step one")
+                .addItem("Step two")
+                .addItem(new Text.Code("Step three with code"))
+                .build();
+
+        TaskList taskList = new TaskList.Builder()
+                .addCompleted("Implement Element hierarchy")
+                .addCompleted("Write unit tests")
+                .addUncompleted(new Text.Bold("Review generated output.md"))
+                .build();
+
+        Table.Builder tableBuilder = new Table.Builder()
+                .withAlignments(Table.ALIGN_RIGHT, Table.ALIGN_LEFT)
+                .withRowLimit(8)
+                .addRow("Index", "Random");
+        for (int i = 1; i <= 5; i++) {
+            final var value = (int) (Math.random() * 10);
+            if (value > 5) {
+                tableBuilder.addRow(i, new Text.Bold(String.valueOf(value)));
+            } else {
+                tableBuilder.addRow(i, (int) (Math.random() * 10));
+            }
+        }
+        Table randomTable = tableBuilder.build();
+
+        Table alignedTable = new Table.Builder()
+                .withAlignments(Table.ALIGN_LEFT, Table.ALIGN_CENTER, Table.ALIGN_RIGHT)
+                .addRow("Left", "Center", "Right")
+                .addRow("Item A", new Text.Italic("Middle"), 100)
+                .addRow("Item B", new Text.Bold("Center"), 2500)
                 .build();
 
         Text nullText = new Text(null);
@@ -89,6 +130,16 @@ public class Main {
                 plainCodeBlock.toMarkdown(),
                 "",
                 outerQuote.toMarkdown(),
+                "",
+                unorderedList.toMarkdown(),
+                "",
+                orderedList.toMarkdown(),
+                "",
+                taskList.toMarkdown(),
+                "",
+                randomTable.toMarkdown(),
+                "",
+                alignedTable.toMarkdown(),
                 "",
                 "Text(null): " + nullText.toMarkdown() + "  ",
                 "Text.of(12345): " + numberElement.toMarkdown() + "  ",
