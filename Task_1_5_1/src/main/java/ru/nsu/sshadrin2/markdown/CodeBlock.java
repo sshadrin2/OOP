@@ -37,7 +37,8 @@ public class CodeBlock extends Element {
             return false;
         }
         CodeBlock codeBlock = (CodeBlock) o;
-        return Objects.equals(language, codeBlock.language) && Objects.equals(lines, codeBlock.lines);
+        return Objects.equals(language, codeBlock.language) &&
+                Objects.equals(lines, codeBlock.lines);
     }
 
     @Override
