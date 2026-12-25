@@ -48,9 +48,16 @@ public class Semester {
         records = new ArrayList<>();
     }
 
-    public int getNumber() { return number; }
+    public int getNumber() {
+        return number;
+    }
 
-    public void addRecord(Record record) { records.add(record); }
+    public void addRecord(Record record) {
+        if (record == null) {
+            throw new IllegalArgumentException("record must not be null");
+        }
+        records.add(record);
+    }
 
     public List<Record> getRecords() {
         return Collections.unmodifiableList(records);
