@@ -26,13 +26,13 @@ public class Add extends Operation {
 
     @Override
     public Expression simplify() {
-        Expression sLeft = left.simplify();
-        Expression sRight = right.simplify();
+        Expression expressionLeft = left.simplify();
+        Expression expressionRight = right.simplify();
 
         // Rule A
-        if (sLeft instanceof Number n1 && sRight instanceof Number n2) {
+        if (expressionLeft instanceof Number n1 && expressionRight instanceof Number n2) {
             return new Number(n1.getValue() + n2.getValue());
         }
-        return new Add(sLeft, sRight);
+        return new Add(expressionLeft, expressionRight);
     }
 }

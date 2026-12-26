@@ -28,30 +28,30 @@ public class Mul extends Operation {
 
     @Override
     public Expression simplify() {
-        Expression sLeft = left.simplify();
-        Expression sRight = right.simplify();
+        Expression expressionLeft = left.simplify();
+        Expression expressionRight = right.simplify();
 
         // Rule A
-        if (sLeft instanceof Number n1 && sRight instanceof Number n2) {
+        if (expressionLeft instanceof Number n1 && expressionRight instanceof Number n2) {
             return new Number(n1.getValue() * n2.getValue());
         }
 
         // Rule B
-        if ((sLeft instanceof Number n1 && n1.getValue() == 0)
-                || (sRight instanceof Number n2 && n2.getValue() == 0)) {
+        if ((expressionLeft instanceof Number n1 && n1.getValue() == 0)
+                || (expressionRight instanceof Number n2 && n2.getValue() == 0)) {
             return new Number(0);
         }
 
         // Rule C
-        if (sLeft instanceof Number n1 && n1.getValue() == 1) {
-            return sRight;
+        if (expressionLeft instanceof Number n1 && n1.getValue() == 1) {
+            return expressionRight;
         }
 
         // Rule C
-        if (sRight instanceof Number n2 && n2.getValue() == 1) {
-            return sLeft;
+        if (expressionRight instanceof Number n2 && n2.getValue() == 1) {
+            return expressionLeft;
         }
 
-        return new Mul(sLeft, sRight);
+        return new Mul(expressionLeft, expressionRight);
     }
 }

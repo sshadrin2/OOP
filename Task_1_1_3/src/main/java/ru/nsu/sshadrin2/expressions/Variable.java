@@ -51,8 +51,12 @@ public class Variable extends Expression {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Variable variable)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Variable variable)) {
+            return false;
+        }
         return Objects.equals(name, variable.name);
     }
 
