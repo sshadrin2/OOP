@@ -159,4 +159,93 @@ class ExpressionTest {
             assertEquals(2.0f, de.eval("x = 10"), EPS);
         }
     }
+
+    // Extra task
+    @Nested
+    class SimplificationTests {
+
+        @Test
+        void simplifyConstantExpression() {
+            Expression e = new Add(new Number(3), new Mul(new Number(2), new Number(4)));
+            Expression simplified = e.simplify();
+            assertEquals(new Number(11), simplified);
+        }
+
+        @Test
+        void simplifySubtreeWithoutVariables() {
+            Expression e = new Add(new Variable("x"), new Mul(new Number(2), new Number(3)));
+            Expression simplified = e.simplify();
+            assertEquals(new Add(new Variable("x"), new Number(6)), simplified);
+        }
+
+        @Test
+        void simplifyMulByZeroRight() {
+            Expression e = new Mul(new Variable("x"), new Number(0));
+            assertEquals(new Number(0), e.simplify());
+        }
+
+        @Test
+        void simplifyMulByZeroLeft() {
+            Expression e = new Mul(new Number(0), new Add(new Variable("x"), new Variable("y")));
+            assertEquals(new Number(0), e.simplify());
+        }
+
+        @Test
+        void simplifyMulByExpressionEvaluatingToZero() {
+            Expression e = new Mul(new Variable("x"), new Sub(new Number(5), new Number(5)));
+            assertEquals(new Number(0), e.simplify());
+        }
+
+        @Test
+        void simplifyMulByOneRight() {
+            Expression e = new Mul(new Variable("x"), new Number(1));
+            assertEquals(new Variable("x"), e.simplify());
+        }
+
+        @Test
+        void simplifyMulByOneLeft() {
+            Expression subExpr = new Add(new Variable("x"), new Number(2));
+            Expression e = new Mul(new Number(1), subExpr);
+            assertEquals(subExpr, e.simplify());
+        }
+
+        @Test
+        void simplifyMulByExpressionEvaluatingToOne() {
+            Expression e = new Mul(new Sub(new Number(3), new Number(2)), new Variable("x"));
+            assertEquals(new Variable("x"), e.simplify());
+        }
+
+        @Test
+        void simplifySubIdenticalVariables() {
+            Expression e = new Sub(new Variable("x"), new Variable("x"));
+            assertEquals(new Number(0), e.simplify());
+        }
+
+        @Test
+        void simplifySubIdenticalComplexSubtrees() {
+            Expression left = new Add(new Mul(new Number(2), new Variable("x")),
+                    new Variable("y"));
+            Expression right = new Add(new Mul(new Number(2), new Variable("x")), new
+                    Variable("y"));
+            Expression e = new Sub(left, right);
+            assertEquals(new Number(0), e.simplify());
+        }
+
+        @Test
+        void simplifyDerivativeResult() {
+            Expression e = new Add(new Number(3), new Mul(new Number(2), new Variable("x")));
+            Expression de = e.derivative("x");
+            assertEquals(new Number(2), de.simplify());
+        }
+
+        @Test
+        void simplifyDoesNotMutateOriginal() {
+            Expression original = new Mul(new Variable("x"), new Number(0));
+            Expression simplified = original.simplify();
+
+            assertEquals(new Number(0), simplified);
+            assertEquals(new Mul(new Variable("x"), new Number(0)), original);
+            assertEquals(0.0f, simplified.eval("x = 10"), EPS);
+        }
+    }
 }

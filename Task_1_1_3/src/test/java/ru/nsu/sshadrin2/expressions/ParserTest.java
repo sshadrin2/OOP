@@ -135,4 +135,57 @@ class ParserTest {
             assertEquals(10.0f, de.eval("x = 5"), EPS);
         }
     }
+
+    // Extra task
+    @Nested
+    class UnparenthesizedParsingTests {
+
+        @Test
+        void parseFlatAdditionAndSubtraction() {
+            Expression e = Parser.parse("10 - 3 - 2 + 1");
+            assertEquals(6.0f, e.eval(""), EPS);
+        }
+
+        @Test
+        void parseFlatMultiplicationAndDivision() {
+            Expression e = Parser.parse("24 / 6 / 2 * 3");
+            assertEquals(6.0f, e.eval(""), EPS);
+        }
+
+        @Test
+        void parseOperatorPrecedenceMulOverAdd() {
+            Expression e = Parser.parse("3 + 2 * x");
+            assertEquals(23.0f, e.eval("x = 10"), EPS);
+        }
+
+        @Test
+        void parseOperatorPrecedenceDivOverSub() {
+            Expression e = Parser.parse("20 - 12 / 4");
+            assertEquals(17.0f, e.eval(""), EPS);
+        }
+
+        @Test
+        void parseComplexPrecedenceWithoutParentheses() {
+            Expression e = Parser.parse("2 * x + 3 * y - 10 / 2");
+            assertEquals(18.0f, e.eval("x = 4; y = 5"), EPS);
+        }
+
+        @Test
+        void parseMixedParenthesesAndNoParentheses() {
+            Expression e = Parser.parse("(3 + 2) * x - (y + 1) / 2");
+            assertEquals(17.0f, e.eval("x = 4; y = 5"), EPS);
+        }
+
+        @Test
+        void parseWithoutSpaces() {
+            Expression e = Parser.parse("3+2*x-4/2");
+            assertEquals(21.0f, e.eval("x = 10"), EPS);
+        }
+
+        @Test
+        void parseRedundantParentheses() {
+            Expression e = Parser.parse("((x)) + ((2 * 3))");
+            assertEquals(11.0f, e.eval("x = 5"), EPS);
+        }
+    }
 }
