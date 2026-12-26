@@ -29,7 +29,8 @@ public class Parser {
         parser.skipWhitespace();
 
         if (parser.pos != input.length()) {
-            throw new ParseException("Unexpected token '" + input.charAt(parser.pos) + "'", parser.pos);
+            throw new ParseException("Unexpected token '"
+                    + input.charAt(parser.pos) + "'", parser.pos);
         }
 
         return expr;

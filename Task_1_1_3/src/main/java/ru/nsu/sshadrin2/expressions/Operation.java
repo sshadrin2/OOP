@@ -36,8 +36,12 @@ abstract class Operation extends Expression {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Operation operation = (Operation) o;
         return op == operation.op
                 && Objects.equals(left, operation.left)
