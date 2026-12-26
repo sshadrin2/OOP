@@ -83,7 +83,7 @@ public class Parser {
 
         if (c == '(') {
             pos++;
-            Expression expr = parseExpression();
+            final Expression expr = parseExpression();
             skipWhitespace();
 
             if (pos >= input.length() || input.charAt(pos) != ')') {
