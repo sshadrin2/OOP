@@ -53,7 +53,7 @@ class ExpressionTest {
         void variableDerivativeOther() {
             Expression de = new Variable("x").derivative("y");
 
-            assertEquals(10.0f, de.eval("x = 10"), EPS);
+            assertEquals(0.0f, de.eval("x = 10"), EPS);
         }
     }
 

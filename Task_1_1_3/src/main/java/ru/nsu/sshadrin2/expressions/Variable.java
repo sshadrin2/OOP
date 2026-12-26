@@ -1,6 +1,7 @@
 package ru.nsu.sshadrin2.expressions;
 
 import java.util.HashMap;
+import java.util.Objects;
 
 /**
  * Single variable expression.
@@ -37,9 +38,26 @@ public class Variable extends Expression {
         if (name.equals(var)) {
             de = new Number(1);
         } else {
-            de = new Variable(name);
+            de = new Number(0);
         }
 
         return de;
+    }
+
+    @Override
+    public Expression simplify() {
+        return new Variable(name);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Variable variable)) return false;
+        return Objects.equals(name, variable.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 }

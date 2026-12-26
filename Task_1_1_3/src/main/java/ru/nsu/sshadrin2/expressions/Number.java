@@ -1,6 +1,7 @@
 package ru.nsu.sshadrin2.expressions;
 
 import java.util.HashMap;
+import java.util.Objects;
 
 /**
  * Constant integer number expression.
@@ -18,6 +19,15 @@ public class Number extends Expression {
         this.value = value;
     }
 
+    /**
+     * Get value of a number expression.
+     *
+     * @return value
+     */
+    public int getValue() {
+        return value;
+    }
+
     @Override
     public float eval(HashMap<String, Integer> interpretation) {
         return value;
@@ -31,5 +41,22 @@ public class Number extends Expression {
     @Override
     public Expression derivative(String var) {
         return new Number(0);
+    }
+
+    @Override
+    public Expression simplify() {
+        return new Number(value);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Number number)) return false;
+        return value == number.value;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(value);
     }
 }
