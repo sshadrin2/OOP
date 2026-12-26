@@ -4,18 +4,18 @@ import java.util.HashMap;
 import java.util.Objects;
 
 /**
- * Constant integer number expression.
+ * Constant number expression.
  */
 public class Number extends Expression {
 
-    private final int value;
+    private final float value;
 
     /**
      * Creates constant number expression.
      *
      * @param value value of a number
      */
-    public Number(int value) {
+    public Number(float value) {
         this.value = value;
     }
 
@@ -24,7 +24,7 @@ public class Number extends Expression {
      *
      * @return value
      */
-    public int getValue() {
+    public float getValue() {
         return value;
     }
 
