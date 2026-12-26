@@ -23,4 +23,16 @@ public class Add extends Operation {
 
         return new Add(deLeft, deRight);
     }
+
+    @Override
+    public Expression simplify() {
+        Expression expressionLeft = left.simplify();
+        Expression expressionRight = right.simplify();
+
+        // Rule A
+        if (expressionLeft instanceof Number n1 && expressionRight instanceof Number n2) {
+            return new Number(n1.getValue() + n2.getValue());
+        }
+        return new Add(expressionLeft, expressionRight);
+    }
 }

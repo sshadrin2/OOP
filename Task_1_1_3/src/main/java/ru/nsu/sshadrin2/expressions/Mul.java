@@ -25,4 +25,33 @@ public class Mul extends Operation {
 
         return new Add(monomeLeft, monomeRight);
     }
+
+    @Override
+    public Expression simplify() {
+        Expression expressionLeft = left.simplify();
+        Expression expressionRight = right.simplify();
+
+        // Rule A
+        if (expressionLeft instanceof Number n1 && expressionRight instanceof Number n2) {
+            return new Number(n1.getValue() * n2.getValue());
+        }
+
+        // Rule B
+        if ((expressionLeft instanceof Number n1 && n1.getValue() == 0)
+                || (expressionRight instanceof Number n2 && n2.getValue() == 0)) {
+            return new Number(0);
+        }
+
+        // Rule C
+        if (expressionLeft instanceof Number n1 && n1.getValue() == 1) {
+            return expressionRight;
+        }
+
+        // Rule C
+        if (expressionRight instanceof Number n2 && n2.getValue() == 1) {
+            return expressionLeft;
+        }
+
+        return new Mul(expressionLeft, expressionRight);
+    }
 }

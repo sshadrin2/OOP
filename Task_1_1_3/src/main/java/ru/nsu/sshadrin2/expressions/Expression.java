@@ -47,4 +47,10 @@ public abstract class Expression {
      */
     public abstract Expression derivative(String var);
 
+    /**
+     * Simplifies the expression according to algebraic rules.
+     *
+     * @return a new simplified expression
+     */
+    public abstract Expression simplify();
 }

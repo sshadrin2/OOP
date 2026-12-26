@@ -28,4 +28,17 @@ public class Div extends Operation {
 
         return new Div(numerator, denominator);
     }
+
+    @Override
+    public Expression simplify() {
+        Expression expressionLeft = left.simplify();
+        Expression expressionRight = right.simplify();
+
+        // Rule A
+        if (expressionLeft instanceof Number n1 && expressionRight instanceof Number n2) {
+            return new Number(n1.getValue() / n2.getValue());
+        }
+
+        return new Div(expressionLeft, expressionRight);
+    }
 }
